@@ -16,7 +16,21 @@ All notable changes to the `sdsi` plugin, newest first. See `VERSION` for the cu
 ### Bug/Issues/Fixes
 (none)
 
-## 🆕VERSION 1.3.24 📅 2026-12-04
+## 🆕VERSION 1.3.25 📅 2026-12-04
+
+### Added or New Features
+(none)
+
+### Removed
+(none)
+
+### Changed
+- `sdsi:config` shows the environment label all lower case (`dev · 1.0.3`).
+
+### Bug/Issues/Fixes
+(none)
+
+## 🟧VERSION 1.3.24 📅 2026-12-04
 
 ### Added or New Features
 - `sdsi:config` requires every non-production UI and command line to show its environment and version, behind an explicit `environment_label` setting that is `false` in production; `sdsi:logging` makes the first record of every run name the environment and version, production included.
