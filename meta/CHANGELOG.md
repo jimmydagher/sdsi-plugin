@@ -16,7 +16,22 @@ All notable changes to the `sdsi` plugin, newest first. See `VERSION` for the cu
 ### Bug/Issues/Fixes
 (none)
 
-## 🆕VERSION 1.3.23 📅 2026-11-09
+## 🆕VERSION 1.3.24 📅 2026-12-04
+
+### Added or New Features
+- `sdsi:config` requires every non-production UI and command line to show its environment and version, behind an explicit `environment_label` setting that is `false` in production; `sdsi:logging` makes the first record of every run name the environment and version, production included.
+
+### Removed
+- `sdsi:config` no longer lets an environment variable pick the environment; it's chosen once, at render, and travels inside `config.yaml`.
+
+### Changed
+- `sdsi:config` renders config at deploy time instead of merging at runtime: `render-config <env>` merges `config/default.yaml` with `config/override/<env>.yaml`, validates the result and writes one `config.yaml`, the only config file that reaches a target. The program reads only that file.
+- `sdsi:deploy` replaces the target's config folder with the rendered `config.yaml` on each deploy and ships no default or override files, in the image or on the target. `sdsi:core`, `sdsi:versioning` and the mobile, desktop and middleware companions now describe the rendered file.
+
+### Bug/Issues/Fixes
+(none)
+
+## 🟥VERSION 1.3.23 📅 2026-11-09
 
 ### Added or New Features
 - `sdsi:config` gains an "API connections" section: endpoints in `config/default.yaml`, servers per environment in `config/override/`, credentials pulled from the selected environment's secrets store — for every project type.

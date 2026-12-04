@@ -54,7 +54,7 @@ Language- and framework-neutral: apply each rule through whatever integration fr
   Every system declares every key, marking the ones that don't apply, so "unused" reads differently from "forgot to configure".
 
 - **The watermark is state, not config.** It lives in durable storage the run reads and writes (a state table, the destination itself), never in a config file a deploy can overwrite or roll back.
-- **Three derived values, named the same way every time:** `environment` (from the applied override), the reporting mode (from whether the invoker supplied a callback address), and the running version (from `VERSION` baked into the artifact — config ships on its own schedule).
+- **Three derived values, named the same way every time:** `environment` (written into `config.yaml` by the render step, from the override it applied), the reporting mode (from whether the invoker supplied a callback address), and the running version (from `VERSION` baked into the artifact — config ships on its own schedule).
 - **A validate-config task is mandatory** — the deploy runs it before trusting a new artifact.
 
 ## sdsi:security
@@ -130,7 +130,7 @@ Language- and framework-neutral: apply each rule through whatever integration fr
 - **The first run in a new environment, or of a new or changed flow, is a narrow one** — a short window or a dry run that extracts, transforms, and reconciles without writing — before it runs at full volume.
 - **A backfill is its own invocation with an explicit window** — never done by hand-editing the stored watermark.
 - **The pipeline stops at a validated, tagged artifact** (or a published config bundle). Nothing restarts onto it because a build finished.
-- **One shared config store for every environment means publishing the default is a production change** — scope automatic publishing to that environment's own override.
+- **Each environment has its own config location, holding only its rendered `config.yaml`** (`sdsi:config`). One store shared by every environment lets each read the others' settings and makes any publish a production change.
 - **Name tooling folders for what runs them** — human/deploy scripts apart from CI definitions, and a pipeline never also deploys.
 
 ## Sources

@@ -140,7 +140,7 @@ Whatever the language or project type, every program SDSI governs has:
 | A layout | Root holds `README.md` and top-level folders — no other loose file (below). Dependencies point one way (shared helpers ← integrations ← operations ← entry point). One home for shared code, never a second `utils/`/`common/` beside it | the language's and framework's conventions |
 | Code conventions | Named constants, no magic strings, typed boundaries | `sdsi:standards` |
 | Lean code | Nothing built that already exists, no rule implemented twice, no dead code left to pile up, tuning only from measurement | `sdsi:optimize` |
-| Configuration | One source of truth, schema-validated before work starts, no defaults in code | `sdsi:config` |
+| Configuration | One source of truth, rendered at deploy into one `config.yaml` — the only config that ships — schema-validated before work starts, no defaults in code | `sdsi:config` |
 | Security | Secrets never in code/config/history, read at runtime from a secrets store; untrusted input validated and bounded at the boundary; protected data only to its owner; isolation on every path and copy; security settings per trust boundary | `sdsi:security` |
 | Logging | One central logger, standard levels, log calls enqueue and one writer writes in arrival order, files rotated on a schedule — plus a separate audit trail wherever the program makes security decisions | `sdsi:logging` |
 | Error handling | One global error handler that logs every unhandled error, typed errors, try/catch only where logic requires it, a machine-readable outcome on every exit | `sdsi:errors` |
@@ -161,7 +161,7 @@ project-root/
 ├── <source>/        # named by language/framework convention (src/ by default; app/ or site/ by project type)
 │   └── <manifest + lockfile>  # with the application they serve (sdsi:dependencies)
 ├── tests/           # sdsi:testing
-├── config/          # default.yaml + override/<env>.yaml — sdsi:config
+├── config/          # sources only: default.yaml + override/<env>.yaml, rendered into config.yaml — sdsi:config
 ├── docs/            # documents people read: processes, how-tos, setup, deployment — sdsi:docs
 │   └── design/      #   INTENT.md, SPEC.md, PLAN.md — the whole project's design (sdsi:workflow)
 ├── meta/            # the project's record — version, history, outstanding work

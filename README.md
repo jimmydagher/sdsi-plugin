@@ -1,6 +1,6 @@
 # SDSI — Software Development Standard Instructions
 
-## 🆕VERSION 1.3.23 📅 2026-11-09
+## 🆕VERSION 1.3.24 📅 2026-12-04
 
 For details on the latest changes and features, please review [CHANGELOG.md](meta/CHANGELOG.md).
 
