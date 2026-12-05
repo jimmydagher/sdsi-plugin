@@ -50,6 +50,7 @@ Don't assume containers because it's the default recommendation — the human de
 - Keep a compose file (or equivalent) for local runs, versioned.
 - **Managed platforms often mount a whole directory, not a single file** — unlike a local bind-mount. Mounting a managed volume over a directory that also holds files baked into the image clobbers them. Mount at a separate path and point the program at it with one wiring variable.
 - Handle the platform's graceful-stop signal and keep shutdown inside its grace period (`sdsi:concurrency`).
+- **On the owner's Synology NAS, use the shared deploy script, never a project's own:** read `../../ref/nas-deploy.md`.
 
 ## Cloud platform service
 

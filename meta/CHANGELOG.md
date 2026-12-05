@@ -16,7 +16,21 @@ All notable changes to the `sdsi` plugin, newest first. See `VERSION` for the cu
 ### Bug/Issues/Fixes
 (none)
 
-## 🆕VERSION 1.3.25 📅 2026-12-04
+## 🆕VERSION 1.3.26 📅 2026-12-05
+
+### Added or New Features
+- `ref/nas-deploy.md`: how a container project ships to the owner's Synology NAS with the one shared `deploy-nas.ps1` (the files a project adds, the command, how it keeps SDSI's config, version, secrets and verification rules, its safety guards, and how to adopt it); `sdsi:deploy` › Containers points to it.
+
+### Removed
+(none)
+
+### Changed
+- `sdsi:config`: environment names are three lower-case letters (`dev`, `tst`, `sbx`, `prd`, or a project's own), each both its override's file name and the rendered `environment`, with one committed override per environment and no `.local` copies.
+
+### Bug/Issues/Fixes
+(none)
+
+## 🟨VERSION 1.3.25 📅 2026-12-04
 
 ### Added or New Features
 (none)
